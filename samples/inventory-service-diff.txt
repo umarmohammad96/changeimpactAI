@@ -1,0 +1,19 @@
+--- a/src/main/java/com/example/order/InventoryService.java
++++ b/src/main/java/com/example/order/InventoryService.java
+@@ -12,10 +12,14 @@ public class InventoryService {
+         this.inventoryRepository = inventoryRepository;
+     }
+ 
+-    public boolean reserveInventory(String sku, int quantity) {
++    public void reserveInventory(String sku, int quantity) {
+         Inventory item = inventoryRepository.findBySku(sku)
+                 .orElseThrow(() -> new IllegalArgumentException("Unknown SKU: " + sku));
+         if (item.getAvailable() < quantity) {
+-            return false;
++            throw new IllegalStateException("Insufficient stock for SKU: " + sku);
+         }
+         item.decrease(quantity);
+         inventoryRepository.save(item);
+-        return true;
+     }
+ }

@@ -1,0 +1,13 @@
+target/
+.env
+.env.local
+application-local.yml
+application-local.properties
+*.local.yml
+node_modules/
+dist/
+.idea/
+*.iml
+*.log
+.DS_Store
+Thumbs.db

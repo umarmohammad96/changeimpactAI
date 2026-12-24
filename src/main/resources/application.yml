@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: changeimpact-ai
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY:}
+        chat:
+          options:
+            model: ${GEMINI_MODEL:gemini-2.5-flash}
+            temperature: 0.2
+
+changeimpact:
+  analysis:
+    # Only files resolved inside this directory may be read via filePath
+    allowed-base-dir: ${CHANGEIMPACT_ALLOWED_BASE_DIR:./samples}
+    max-input-chars: 30000
