@@ -17,7 +17,8 @@ public class ImpactAnalysisService {
     }
 
     public ImpactReportResponse analyze(AnalyzeRequest request) {
-        // TODO: Orchestrate fileReaderService -> aiAnalysisClient.
-        throw new UnsupportedOperationException("TODO: implement ImpactAnalysisService.analyze");
+        String sourceCode = fileReaderService.readContent(request);
+        String changeDescription = request.changeDescription();
+        return aiAnalysisClient.analyze(sourceCode, changeDescription);
     }
 }

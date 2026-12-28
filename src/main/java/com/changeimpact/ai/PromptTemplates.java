@@ -4,19 +4,31 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
 @Component
 public class PromptTemplates {
 
-    private final Resource stage0Template;
+    private final String templateText;
 
     public PromptTemplates(
-            @Value("classpath:prompts/stage0-impact-analysis.st") Resource stage0Template
-    ) {
-        this.stage0Template = stage0Template;
+            @Value("classpath:prompts/stage0-impact-analysis.st") Resource templateResource) {
+        try {
+            this.templateText = templateResource.getContentAsString(StandardCharsets.UTF_8);
+        } catch (IOException ex) {
+            throw new IllegalStateException("Failed to load prompt template: " + templateResource.getDescription(), ex);
+        }
     }
 
-    public String formatStage0Prompt(String sourceLabel, String context, String content) {
-        // TODO: Load stage0Template and substitute {sourceLabel}, {context}, and {content}.
-        throw new UnsupportedOperationException("TODO: implement PromptTemplates.formatStage0Prompt");
+    public String render(String sourceCode, String changeDescription) {
+        String safeDescription = (changeDescription == null || changeDescription.isBlank())
+                ? "No change description provided."
+                : changeDescription.trim();
+        String safeCode = (sourceCode == null) ? "" : sourceCode;
+
+        return templateText
+                .replace("{changeDescription}", safeDescription)
+                .replace("{sourceCode}", safeCode);
     }
 }

@@ -21,7 +21,6 @@ public class AnalysisController {
 
     @PostMapping("/analyze")
     public ImpactReportResponse analyze(@Valid @RequestBody AnalyzeRequest request) {
-        // TODO: Add any HTTP-level handling you want (e.g., ResponseEntity, headers).
         return impactAnalysisService.analyze(request);
     }
 }
